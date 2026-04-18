@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans text-white antialiased;
+    background: linear-gradient(135deg, #0B3D3D 0%, #1A5F5F 50%, #0D4A4A 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  select option {
+    background-color: #1A5F5F;
+    color: white;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-[24px] shadow-2xl;
+  }
+
+  .input-field {
+    @apply w-full bg-white/5 border border-white/10 rounded-xl px-5 py-3.5 text-white outline-none transition-all duration-200 text-sm;
+  }
+
+  .input-field:-webkit-autofill,
+  .input-field:-webkit-autofill:hover,
+  .input-field:-webkit-autofill:focus {
+    -webkit-text-fill-color: white;
+    -webkit-box-shadow: 0 0 0px 1000px #0B3D3D inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  .input-field:focus {
+    @apply bg-white/10 border-teal-highlight ring-4 ring-teal-highlight/15;
+  }
+
+  .input-field.invalid {
+    @apply border-error ring-4 ring-error/20;
+  }
+
+  .input-field.warning {
+    @apply border-amber-500 ring-4 ring-amber-500/20;
+  }
+
+  .input-field.valid {
+    @apply border-success ring-4 ring-success/15;
+  }
+
+  .field-label {
+    @apply text-[12px] uppercase tracking-widest text-text-secondary mb-2 block font-medium;
+  }
+
+  .btn-primary {
+    @apply w-full h-[52px] rounded-xl font-bold text-white bg-gradient-to-br from-amber-500 to-amber-600 border-none cursor-pointer flex items-center justify-center gap-2 transition-all duration-200 hover:scale-[1.02] hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .section-divider {
+    @apply flex items-center gap-4 my-8;
+  }
+
+  .section-divider-line {
+    @apply h-px flex-1 bg-amber-500/30;
+  }
+
+  .section-divider-label {
+    @apply text-[11px] uppercase text-amber-500/80 font-bold tracking-wider;
+  }
+
+  .error-message {
+    @apply text-[12px] text-error mt-1 hidden items-center gap-1;
+  }
+
+  .error-message.visible {
+    @apply flex;
+  }
+
+  .warning-message {
+    @apply text-[12px] text-amber-500 mt-1 hidden items-center gap-1;
+  }
+
+  .warning-message.visible {
+    @apply flex;
+  }
+
+  .badge-pill {
+    @apply px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider flex items-center gap-1.5 w-fit;
+  }
+
+  .badge-teal {
+    @apply bg-teal-500/20 text-teal-500;
+  }
+
+  .badge-amber {
+    @apply bg-amber-500/20 text-amber-500;
+  }
+
+  .banner-flagged {
+    @apply w-full bg-amber-950/90 border-l-4 border-amber-500 p-3 text-[14px] font-bold text-white flex items-center gap-2 animate-in slide-in-from-top duration-300 shadow-lg;
+  }
+
+  .banner-rejected {
+    @apply w-full bg-red-950/90 border-l-4 border-error p-3 text-[14px] font-bold text-white flex items-center gap-2 animate-in slide-in-from-top duration-300 shadow-lg;
+  }
+
+  .override-container {
+    @apply mt-3 bg-amber-500/10 border border-amber-500/20 rounded-xl p-4;
+  }
+
+  .exception-badge {
+    @apply mt-3 bg-success/15 border border-success rounded-lg p-3 text-[12px] text-success flex items-center gap-2;
+  }
+
+  .audit-table {
+    @apply w-full border-collapse text-[13px];
+  }
+
+  .audit-table th {
+    @apply bg-teal-500/15 text-amber-500 uppercase text-[11px] font-bold text-left p-3;
+  }
+
+  .audit-table td {
+    @apply p-3 border-b border-white/5;
+  }
+
+  .audit-table tr:hover {
+    @apply bg-white/5;
+  }
+
+  .audit-table tr.flagged-row {
+    @apply bg-amber-500/10 border-l-4 border-amber-500;
+  }
+
+  .toast-container {
+    @apply fixed top-6 right-6 z-[200] flex flex-col gap-3;
+  }
+
+  .toast-card {
+    @apply bg-white/10 backdrop-blur-xl border border-white/10 border-l-4 rounded-2xl p-4 flex items-center gap-3 shadow-2xl animate-in slide-in-from-right duration-300;
+  }
+
+  .toast-card.success {
+    @apply border-l-success text-success;
+  }
+
+  .toast-card.flagged {
+    @apply border-l-amber-500 text-amber-500;
+  }
+
+  .toast-card.exit {
+    @apply translate-x-5 opacity-0 transition-all duration-300;
+  }
+
+  .status-icon {
+    @apply absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none;
+  }
+
+  .pulse-amber {
+    animation: pulse-amber 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-amber {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .5; }
+  }
+
+  .animate-entrance {
+    animation: entrance 0.4s ease-out forwards;
+  }
+
+  @keyframes entrance {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
